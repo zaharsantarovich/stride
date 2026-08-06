@@ -8,7 +8,7 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddPersistence(this IServiceCollection services, IConfiguration configuration)
     {
-        var connectionString = configuration.GetConnectionString("Stride") ?? "Data Source=stride.db";
+        var connectionString = configuration.GetConnectionString("Stride");
 
         services.AddDbContext<StrideDbContext>(options =>
             options.UseSqlite(connectionString, sqlite => sqlite.MigrationsAssembly(typeof(StrideDbContext).Assembly.FullName)));
