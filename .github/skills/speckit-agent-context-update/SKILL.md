@@ -1,10 +1,14 @@
 ---
+name: speckit-agent-context-update
 description: Refresh the managed Spec Kit section in coding agent context file(s)
+compatibility: Requires spec-kit project structure with .specify/ directory
+metadata:
+  author: github-spec-kit
+  source: extension:agent-context
 ---
 
+# Agent Context Update Skill
 
-<!-- Extension: agent-context -->
-<!-- Config: .specify/extensions/agent-context/ -->
 # Update Coding Agent Context
 
 Refresh the managed Spec Kit section inside the active coding agent's context/instruction file (e.g. `CLAUDE.md`, `.github/copilot-instructions.md`, `AGENTS.md`).
