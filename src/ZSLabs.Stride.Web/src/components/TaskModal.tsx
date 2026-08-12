@@ -1,7 +1,9 @@
 import { useId, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { CreateTaskRequest, RegularUserLookup, Space, Subtask, Task, TaskPriority, TaskStatus, UpdateTaskRequest } from '../api/contracts'
+import { useTaskComments } from '../hooks/useTaskComments'
 import { fromDateInput, toDateInput } from '../utils/dateOnly'
+import { CommentsSection } from './CommentsSection'
 import { ModalShell } from './ModalShell'
 
 interface TaskModalProps {
@@ -15,12 +17,13 @@ interface TaskModalProps {
   onSave: (taskRequest: CreateTaskRequest | UpdateTaskRequest) => Promise<void>
   onSelectSubtask: (subtask: Subtask) => void
   onAddSubtask: () => void
+  onRefreshTasks: () => Promise<Task[]>
 }
 
 const taskStatuses: TaskStatus[] = ['Backlog', 'Todo', 'InProgress', 'Done', 'Archived']
 const taskPriorities: TaskPriority[] = ['Critical', 'High', 'Medium', 'Low']
 
-export function TaskModal({ mode, task, space, currentUser, regularUsers, errorMessage, onDismiss, onSave, onSelectSubtask, onAddSubtask }: TaskModalProps) {
+export function TaskModal({ mode, task, space, currentUser, regularUsers, errorMessage, onDismiss, onSave, onSelectSubtask, onAddSubtask, onRefreshTasks }: TaskModalProps) {
   const titleId = useId()
   const [title, setTitle] = useState(task?.title ?? '')
   const [description, setDescription] = useState(task?.description ?? '')
@@ -29,6 +32,8 @@ export function TaskModal({ mode, task, space, currentUser, regularUsers, errorM
   const [assigneeId, setAssigneeId] = useState<number | null>(task?.assigneeId ?? null)
   const [dueDate, setDueDate] = useState(toDateInput(task?.dueDate))
   const [isSaving, setIsSaving] = useState(false)
+  const { comments, isMutatingComment, errorMessage: commentErrorMessage, addComment, editComment, removeComment } = useTaskComments(task, onRefreshTasks)
+  const displayError = errorMessage ?? commentErrorMessage
   const assigneeOptions = space.isPublic ? regularUsers : [currentUser]
   const orderedSubtasks = [...(task?.subtasks ?? [])].sort(
     (left, right) => new Date(left.createdAt).getTime() - new Date(right.createdAt).getTime(),
@@ -76,7 +81,7 @@ export function TaskModal({ mode, task, space, currentUser, regularUsers, errorM
         </>
       )}
     >
-          {errorMessage ? <p className="mb-5 rounded-xl border border-stride-danger/30 bg-stride-surface px-4 py-3 text-sm text-stride-danger">{errorMessage}</p> : null}
+          {displayError ? <p className="mb-5 rounded-xl border border-stride-danger/30 bg-stride-surface px-4 py-3 text-sm text-stride-danger">{displayError}</p> : null}
           <div className="grid gap-4 md:grid-cols-2">
             <label className="grid gap-2 text-sm font-semibold text-stride-ink md:col-span-2">
               Title
@@ -157,6 +162,7 @@ export function TaskModal({ mode, task, space, currentUser, regularUsers, errorM
               </div>
             ) : null}
           </section>
+          <CommentsSection comments={comments} currentUserId={currentUser.id} disabled={mode === 'create'} isMutatingComment={isMutatingComment} onAddComment={addComment} onEditComment={editComment} onDeleteComment={removeComment} />
     </ModalShell>
   )
 }

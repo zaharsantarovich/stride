@@ -84,8 +84,8 @@ export function SpaceBoardPage() {
       return
     }
 
-    await addTask(taskRequest as CreateTaskRequest)
-    setModalState(null)
+    const createdTask = await addTask(taskRequest as CreateTaskRequest)
+    setModalState({ kind: 'task-edit', task: createdTask })
   }
 
   async function handleSignOut() {
@@ -176,6 +176,7 @@ export function SpaceBoardPage() {
                 setModalState({ kind: 'subtask-create', parentTaskId: modalState.task.id })
               }
             }}
+            onRefreshTasks={refreshTasks}
           />
         ) : null}
         {(modalState?.kind === 'subtask-edit' || modalState?.kind === 'subtask-create') && space !== null && currentUser !== null ? (

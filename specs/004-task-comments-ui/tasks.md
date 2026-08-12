@@ -27,8 +27,8 @@ Web application: all changes live in the React frontend at `src/ZSLabs.Stride.We
 
 **Purpose**: Ensure the dev environment is ready for implementation and internal-browser validation
 
-- [ ] T001 Ensure frontend dependencies are installed (`npm install` in `src/ZSLabs.Stride.Web`) and the baseline TypeScript strict build passes (`npm run build`)
-- [ ] T002 Start the API (`dotnet run --project src/ZSLabs.Stride.Api/ZSLabs.Stride.Api.csproj`, https://localhost:7080) and the Vite dev server (`npm run dev` in `src/ZSLabs.Stride.Web`, https://localhost:5173) as background processes for internal-browser validation
+- [X] T001 Ensure frontend dependencies are installed (`npm install` in `src/ZSLabs.Stride.Web`) and the baseline TypeScript strict build passes (`npm run build`)
+- [X] T002 Start the API (`dotnet run --project src/ZSLabs.Stride.Api/ZSLabs.Stride.Api.csproj`, https://localhost:7080) and the Vite dev server (`npm run dev` in `src/ZSLabs.Stride.Web`, https://localhost:5173) as background processes for internal-browser validation
 
 ---
 
@@ -38,9 +38,9 @@ Web application: all changes live in the React frontend at `src/ZSLabs.Stride.We
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T003 Create shared presentational component `src/ZSLabs.Stride.Web/src/components/CommentsSection.tsx` by extracting the comments `<section>` from `src/ZSLabs.Stride.Web/src/components/SubtaskModal.tsx`: props `comments`, `currentUserId`, `isMutatingComment`, `disabled`, `onAddComment`, `onEditComment`, `onDeleteComment` (per data-model.md); internal state `newComment`, `editingCommentId`, `editingComment`; comment list with content, author username, "Created {time}" via `src/ZSLabs.Stride.Web/src/utils/formatLocalDateTime.ts` and "· Updated {time}" only when `updatedAt` is set; author-only Edit/Delete buttons (`comment.authorId === currentUserId`); `window.confirm('Delete this comment?')` before delete; "No comments yet." empty state; disabled create-mode variant with "Save the task before adding comments." hint; Add/Save buttons disabled while `content.trim().length === 0` or `isMutatingComment`
-- [ ] T004 Refactor `src/ZSLabs.Stride.Web/src/components/SubtaskModal.tsx` to render `CommentsSection` in place of its inline comments markup, wiring the existing `useSubtask` comment state/mutations to the new props with zero behavior change
-- [ ] T005 Validate in internal browser that the subtask dialog's comments section is unchanged after the refactor: open a subtask with comments and verify list rendering, timestamps, empty state, add/edit/delete, and disabled create-mode all behave exactly as before (regression for the extraction)
+- [X] T003 Create shared presentational component `src/ZSLabs.Stride.Web/src/components/CommentsSection.tsx` by extracting the comments `<section>` from `src/ZSLabs.Stride.Web/src/components/SubtaskModal.tsx`: props `comments`, `currentUserId`, `isMutatingComment`, `disabled`, `onAddComment`, `onEditComment`, `onDeleteComment` (per data-model.md); internal state `newComment`, `editingCommentId`, `editingComment`; comment list with content, author username, "Created {time}" via `src/ZSLabs.Stride.Web/src/utils/formatLocalDateTime.ts` and "· Updated {time}" only when `updatedAt` is set; author-only Edit/Delete buttons (`comment.authorId === currentUserId`); `window.confirm('Delete this comment?')` before delete; "No comments yet." empty state; disabled create-mode variant with "Save the task before adding comments." hint; Add/Save buttons disabled while `content.trim().length === 0` or `isMutatingComment`
+- [X] T004 Refactor `src/ZSLabs.Stride.Web/src/components/SubtaskModal.tsx` to render `CommentsSection` in place of its inline comments markup, wiring the existing `useSubtask` comment state/mutations to the new props with zero behavior change
+- [X] T005 Validate in internal browser that the subtask dialog's comments section is unchanged after the refactor: open a subtask with comments and verify list rendering, timestamps, empty state, add/edit/delete, and disabled create-mode all behave exactly as before (regression for the extraction)
 
 **Checkpoint**: Shared `CommentsSection` exists and the subtask dialog still works — user story implementation can begin
 
@@ -54,9 +54,9 @@ Web application: all changes live in the React frontend at `src/ZSLabs.Stride.We
 
 ### Implementation for User Story 1
 
-- [ ] T006 [US1] Create hook `src/ZSLabs.Stride.Web/src/hooks/useTaskComments.ts` mirroring the comment portion of `src/ZSLabs.Stride.Web/src/hooks/useSubtask.ts`: `comments` state seeded from `task.comments` and kept sorted by `createdAt` ascending, `isMutatingComment` flag, `errorMessage` state, and `addComment(content)` calling `createTaskComment(taskId, { content })` from `src/ZSLabs.Stride.Web/src/api/tasks.ts`, updating local state on success, then calling `refreshTasks()`; "Unable to add comment." fallback error, draft preserved on failure
-- [ ] T007 [US1] Modify `src/ZSLabs.Stride.Web/src/components/TaskModal.tsx` (edit mode) to render `CommentsSection` directly below the subtasks section, wired to `useTaskComments` (comments, `currentUserId` from the auth session, `isMutatingComment`, `onAddComment`) and surfacing `errorMessage` in the dialog, preserving reading order: task fields → subtasks → comment list → new-comment controls (FR-001, FR-010)
-- [ ] T008 [US1] Validate User Story 1 in internal browser per quickstart S1: open a task with comments and verify the section appears below subtasks with content/author/"Created {time}" earliest-first; verify a never-edited comment shows no "Updated" time; add a comment and verify it appears at the end within 2 seconds with the draft cleared; open a task with no comments and verify "No comments yet." with enabled controls; verify "Add comment" is disabled for empty/whitespace input
+- [X] T006 [US1] Create hook `src/ZSLabs.Stride.Web/src/hooks/useTaskComments.ts` mirroring the comment portion of `src/ZSLabs.Stride.Web/src/hooks/useSubtask.ts`: `comments` state seeded from `task.comments` and kept sorted by `createdAt` ascending, `isMutatingComment` flag, `errorMessage` state, and `addComment(content)` calling `createTaskComment(taskId, { content })` from `src/ZSLabs.Stride.Web/src/api/tasks.ts`, updating local state on success, then calling `refreshTasks()`; "Unable to add comment." fallback error, draft preserved on failure
+- [X] T007 [US1] Modify `src/ZSLabs.Stride.Web/src/components/TaskModal.tsx` (edit mode) to render `CommentsSection` directly below the subtasks section, wired to `useTaskComments` (comments, `currentUserId` from the auth session, `isMutatingComment`, `onAddComment`) and surfacing `errorMessage` in the dialog, preserving reading order: task fields → subtasks → comment list → new-comment controls (FR-001, FR-010)
+- [X] T008 [US1] Validate User Story 1 in internal browser per quickstart S1: open a task with comments and verify the section appears below subtasks with content/author/"Created {time}" earliest-first; verify a never-edited comment shows no "Updated" time; add a comment and verify it appears at the end within 2 seconds with the draft cleared; open a task with no comments and verify "No comments yet." with enabled controls; verify "Add comment" is disabled for empty/whitespace input
 
 **Checkpoint**: Task comments are visible and can be added — MVP delivered
 
@@ -70,9 +70,9 @@ Web application: all changes live in the React frontend at `src/ZSLabs.Stride.We
 
 ### Implementation for User Story 2
 
-- [ ] T009 [US2] Extend `src/ZSLabs.Stride.Web/src/hooks/useTaskComments.ts` with `editComment(id, content)` calling `updateComment` and `removeComment(id)` calling `deleteComment` from `src/ZSLabs.Stride.Web/src/api/tasks.ts`, each updating local `comments` state on success then calling `refreshTasks()`, with "Unable to update comment." / "Unable to delete comment." fallback errors and edit-draft preservation on failure; on a stale-comment failure (comment no longer exists or authorization rejected), also call `refreshTasks()` and re-sync local `comments` state so the list returns to a consistent state (spec edge case)
-- [ ] T010 [US2] Wire `onEditComment` and `onDeleteComment` from `useTaskComments` through `src/ZSLabs.Stride.Web/src/components/TaskModal.tsx` to `CommentsSection` (author-only control rendering and delete confirmation already come from the shared component)
-- [ ] T011 [US2] Validate User Story 2 in internal browser per quickstart S2: as User A edit an own comment and verify content and "· Updated {time}" appear; delete an own comment and verify permanent removal (survives board refresh); as User B verify no Edit/Delete buttons on User A's comments while User B's own comments show them; verify a direct unauthorized `PUT /comments/{id}` returns 403 "Only the author can modify this comment."; verify a stale edit/delete (comment deleted in another session) surfaces a recoverable error and the comment list refreshes to a consistent state
+- [X] T009 [US2] Extend `src/ZSLabs.Stride.Web/src/hooks/useTaskComments.ts` with `editComment(id, content)` calling `updateComment` and `removeComment(id)` calling `deleteComment` from `src/ZSLabs.Stride.Web/src/api/tasks.ts`, each updating local `comments` state on success then calling `refreshTasks()`, with "Unable to update comment." / "Unable to delete comment." fallback errors and edit-draft preservation on failure; on a stale-comment failure (comment no longer exists or authorization rejected), also call `refreshTasks()` and re-sync local `comments` state so the list returns to a consistent state (spec edge case)
+- [X] T010 [US2] Wire `onEditComment` and `onDeleteComment` from `useTaskComments` through `src/ZSLabs.Stride.Web/src/components/TaskModal.tsx` to `CommentsSection` (author-only control rendering and delete confirmation already come from the shared component)
+- [X] T011 [US2] Validate User Story 2 in internal browser per quickstart S2: as User A edit an own comment and verify content and "· Updated {time}" appear; delete an own comment and verify permanent removal (survives board refresh); as User B verify no Edit/Delete buttons on User A's comments while User B's own comments show them; verify a direct unauthorized `PUT /comments/{id}` returns 403 "Only the author can modify this comment."; verify a stale edit/delete (comment deleted in another session) surfaces a recoverable error and the comment list refreshes to a consistent state
 
 **Checkpoint**: Full comment lifecycle works with author-only authorization
 
@@ -86,9 +86,9 @@ Web application: all changes live in the React frontend at `src/ZSLabs.Stride.We
 
 ### Implementation for User Story 3
 
-- [ ] T012 [P] [US3] Modify `src/ZSLabs.Stride.Web/src/components/TaskModal.tsx` create mode to render `CommentsSection` with `disabled` set: empty list, disabled textarea and "Add comment" button, "Save the task before adding comments." hint (FR-008)
-- [ ] T013 [P] [US3] Modify `handleModalSave` in `src/ZSLabs.Stride.Web/src/pages/SpaceBoard.tsx` so a successful `task-create` save transitions `modalState` to `{ kind: 'task-edit', task: createdTask }` using the task returned by `useTasks.addTask` (dialog stays open with comments enabled) instead of closing the modal
-- [ ] T014 [US3] Validate User Story 3 in internal browser per quickstart S3: open Create Task and verify the disabled comments section with hint and reading order task fields → subtasks → comment list → new-comment controls; save the task and verify the dialog stays open in edit mode with comment submission enabled; compare task and subtask dialogs side by side and verify identical information, ordering, controls, empty states, and disabled create-mode behavior (SC-004)
+- [X] T012 [P] [US3] Modify `src/ZSLabs.Stride.Web/src/components/TaskModal.tsx` create mode to render `CommentsSection` with `disabled` set: empty list, disabled textarea and "Add comment" button, "Save the task before adding comments." hint (FR-008)
+- [X] T013 [P] [US3] Modify `handleModalSave` in `src/ZSLabs.Stride.Web/src/pages/SpaceBoard.tsx` so a successful `task-create` save transitions `modalState` to `{ kind: 'task-edit', task: createdTask }` using the task returned by `useTasks.addTask` (dialog stays open with comments enabled) instead of closing the modal
+- [X] T014 [US3] Validate User Story 3 in internal browser per quickstart S3: open Create Task and verify the disabled comments section with hint and reading order task fields → subtasks → comment list → new-comment controls; save the task and verify the dialog stays open in edit mode with comment submission enabled; compare task and subtask dialogs side by side and verify identical information, ordering, controls, empty states, and disabled create-mode behavior (SC-004)
 
 **Checkpoint**: All user stories complete — full parity achieved
 
@@ -98,10 +98,10 @@ Web application: all changes live in the React frontend at `src/ZSLabs.Stride.We
 
 **Purpose**: Responsive validation, edge cases, regression, and cleanup
 
-- [ ] T015 Validate responsive layout in internal browser per quickstart S4: view the open task dialog at ~375 px and ~1280 px widths and verify the comments section is fully usable with zero horizontal scrolling and long single-word/long-text comments wrap within the dialog (FR-011, SC-005)
-- [ ] T016 Validate cascade delete in internal browser per quickstart S5: add a comment to a task, delete the task from the board, and verify the deletion succeeds with no orphaned comment data
-- [ ] T017 Run regression: `dotnet test Stride.sln` (all existing tests pass — backend untouched) and `npm run build` in `src/ZSLabs.Stride.Web` (TypeScript strict build succeeds)
-- [ ] T018 Cleanup pass: run `npm run lint` in `src/ZSLabs.Stride.Web` and verify no unused code, imports, exports, or files remain across `CommentsSection.tsx`, `TaskModal.tsx`, `SubtaskModal.tsx`, `useTaskComments.ts`, and `SpaceBoard.tsx`
+- [X] T015 Validate responsive layout in internal browser per quickstart S4: view the open task dialog at ~375 px and ~1280 px widths and verify the comments section is fully usable with zero horizontal scrolling and long single-word/long-text comments wrap within the dialog (FR-011, SC-005)
+- [X] T016 Validate cascade delete in internal browser per quickstart S5: add a comment to a task, delete the task from the board, and verify the deletion succeeds with no orphaned comment data
+- [X] T017 Run regression: `dotnet test Stride.sln` (all existing tests pass — backend untouched) and `npm run build` in `src/ZSLabs.Stride.Web` (TypeScript strict build succeeds)
+- [X] T018 Cleanup pass: run `npm run lint` in `src/ZSLabs.Stride.Web` and verify no unused code, imports, exports, or files remain across `CommentsSection.tsx`, `TaskModal.tsx`, `SubtaskModal.tsx`, `useTaskComments.ts`, and `SpaceBoard.tsx`
 
 ---
 
