@@ -1,0 +1,198 @@
+openapi: 3.0.3
+info:
+  title: Stride Task Comments API
+  version: 1.0.0
+  description: >
+    Feature-level REST contract for viewing and discussing comments on tasks in
+    the task modal dialog. All endpoints in this contract already exist and are
+    unchanged by this feature; the frontend consumes them for the first time.
+    Authentication is cookie-based. Audit timestamps are ISO-8601 UTC. A
+    comment's updatedAt is set server-side only when the comment is edited and
+    is null for never-edited comments.
+
+servers:
+  - url: https://localhost:7080
+    description: Local development API
+
+tags:
+  - name: Tasks
+  - name: Comments
+
+paths:
+  /spaces/{spaceId}/tasks:
+    get:
+      tags: [Tasks]
+      summary: Load board tasks including each task's comments
+      description: >
+        Returns accessible tasks. Each task embeds its comments ordered by
+        createdAt ascending; the task dialog renders this list directly, so no
+        dedicated comment-read endpoint exists.
+      security: [{ cookieAuth: [] }]
+      parameters:
+        - name: spaceId
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Accessible tasks with chronologically ordered comments.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Task' }
+        '401': { description: Not authenticated. }
+        '403': { description: Current user cannot access the space. }
+        '404': { description: Space not found. }
+
+  /tasks/{taskId}/comments:
+    post:
+      tags: [Comments]
+      summary: Add a comment to a task
+      description: >
+        Creates a comment on the task. The server records the current user as
+        the author and sets createdAt; updatedAt remains null. Requires access
+        to the task's space. Not available for unsaved tasks (the client
+        disables submission until the task is first saved).
+      security: [{ cookieAuth: [] }]
+      parameters:
+        - name: taskId
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateCommentRequest' }
+      responses:
+        '201':
+          description: Created comment with server-assigned author and creation time.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Comment' }
+        '400':
+          description: Content is missing or empty.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+        '401': { description: Not authenticated. }
+        '403': { description: Current user cannot access the task's space. }
+        '404': { description: Task not found. }
+
+  /comments/{id}:
+    put:
+      tags: [Comments]
+      summary: Edit a comment (author only)
+      description: >
+        Replaces the comment content and sets updatedAt to the current UTC
+        time. Rejected unless the current user is the comment's author.
+      security: [{ cookieAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateCommentRequest' }
+      responses:
+        '200':
+          description: Updated comment with refreshed updatedAt.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Comment' }
+        '400':
+          description: Content is missing or empty.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+        '401': { description: Not authenticated. }
+        '403': { description: Current user is not the comment author or lost space access. }
+        '404': { description: Comment not found (e.g., deleted elsewhere). }
+    delete:
+      tags: [Comments]
+      summary: Delete a comment permanently (author only)
+      description: >
+        Permanently removes the comment. Rejected unless the current user is
+        the comment's author.
+      security: [{ cookieAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '204': { description: Comment deleted. }
+        '401': { description: Not authenticated. }
+        '403': { description: Current user is not the comment author or lost space access. }
+        '404': { description: Comment not found (e.g., deleted elsewhere). }
+
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: .AspNetCore.Cookies
+
+  schemas:
+    Comment:
+      type: object
+      required: [id, authorId, authorUsername, content, createdAt]
+      properties:
+        id: { type: integer }
+        taskId:
+          type: integer
+          nullable: true
+          description: Set for task comments; mutually exclusive with subtaskId.
+        subtaskId:
+          type: integer
+          nullable: true
+        authorId: { type: integer }
+        authorUsername: { type: string }
+        content: { type: string }
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: Null until the comment is first edited; the UI omits the update time entirely when null.
+
+    CreateCommentRequest:
+      type: object
+      required: [content]
+      properties:
+        content:
+          type: string
+          minLength: 1
+          description: Non-empty comment text; whitespace-only content is rejected.
+
+    Task:
+      type: object
+      description: Board task; only comment-relevant fields are detailed here.
+      required: [id, spaceId, title, status, priority, authorId, createdAt, subtasks, comments]
+      properties:
+        id: { type: integer }
+        spaceId: { type: integer }
+        title: { type: string }
+        status: { type: string, enum: [Backlog, Todo, InProgress, Done, Archived] }
+        priority: { type: string, enum: [Critical, High, Medium, Low] }
+        authorId: { type: integer }
+        createdAt: { type: string, format: date-time }
+        subtasks:
+          type: array
+          items: { type: object }
+        comments:
+          type: array
+          description: Ordered by createdAt ascending.
+          items: { $ref: '#/components/schemas/Comment' }
+
+    ErrorResponse:
+      type: object
+      required: [message]
+      properties:
+        message: { type: string }
