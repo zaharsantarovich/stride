@@ -21,8 +21,8 @@ public static class AdminSeeder
             return;
         }
 
-        var username = configuration["Admin:Username"] ?? "admin";
-        var password = configuration["Admin:Password"] ?? "ChangeMe123!";
+        var username = configuration["Admin:Username"] ?? throw new InvalidOperationException("Admin:Username is not configured.");
+        var password = configuration["Admin:Password"] ?? throw new InvalidOperationException("Admin:Password is not configured.");
         var email = configuration["Admin:Email"];
 
         var admin = new User(username, string.Empty, email, UserRole.Admin, DateTime.UtcNow);
