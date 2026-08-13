@@ -5,12 +5,11 @@ import type { Subtask, Task } from '../api/contracts'
 
 interface TaskCardProps {
   task: Task
-  onDelete: (taskId: number) => Promise<void>
   onSelect: (task: Task) => void
   onSelectSubtask: (subtask: Subtask) => void
 }
 
-export function TaskCard({ task, onDelete, onSelect, onSelectSubtask }: TaskCardProps) {
+export function TaskCard({ task, onSelect, onSelectSubtask }: TaskCardProps) {
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
     id: `task-${task.id}`,
     data: {
@@ -62,16 +61,6 @@ export function TaskCard({ task, onDelete, onSelect, onSelectSubtask }: TaskCard
             {...attributes}
           >
             Drag
-          </button>
-          <button
-            className="rounded-lg border border-stride-border px-2 py-1 text-xs font-semibold text-stride-danger"
-            onClick={(event) => {
-              stopCardSelection(event)
-              void onDelete(task.id)
-            }}
-            type="button"
-          >
-            Delete
           </button>
         </div>
       </div>

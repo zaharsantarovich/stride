@@ -4,6 +4,7 @@ import type { CreateTaskRequest, RegularUserLookup, Space, Subtask, Task, TaskPr
 import { useTaskComments } from '../hooks/useTaskComments'
 import { fromDateInput, toDateInput } from '../utils/dateOnly'
 import { CommentsSection } from './CommentsSection'
+import { ConfirmationDialog } from './ConfirmationDialog'
 import { ModalShell } from './ModalShell'
 
 interface TaskModalProps {
@@ -15,6 +16,7 @@ interface TaskModalProps {
   errorMessage: string | null
   onDismiss: () => void
   onSave: (taskRequest: CreateTaskRequest | UpdateTaskRequest) => Promise<void>
+  onDelete: () => Promise<void>
   onSelectSubtask: (subtask: Subtask) => void
   onAddSubtask: () => void
   onRefreshTasks: () => Promise<Task[]>
@@ -23,7 +25,7 @@ interface TaskModalProps {
 const taskStatuses: TaskStatus[] = ['Backlog', 'Todo', 'InProgress', 'Done', 'Archived']
 const taskPriorities: TaskPriority[] = ['Critical', 'High', 'Medium', 'Low']
 
-export function TaskModal({ mode, task, space, currentUser, regularUsers, errorMessage, onDismiss, onSave, onSelectSubtask, onAddSubtask, onRefreshTasks }: TaskModalProps) {
+export function TaskModal({ mode, task, space, currentUser, regularUsers, errorMessage, onDismiss, onSave, onDelete, onSelectSubtask, onAddSubtask, onRefreshTasks }: TaskModalProps) {
   const titleId = useId()
   const [title, setTitle] = useState(task?.title ?? '')
   const [description, setDescription] = useState(task?.description ?? '')
@@ -32,6 +34,8 @@ export function TaskModal({ mode, task, space, currentUser, regularUsers, errorM
   const [assigneeId, setAssigneeId] = useState<number | null>(task?.assigneeId ?? null)
   const [dueDate, setDueDate] = useState(toDateInput(task?.dueDate))
   const [isSaving, setIsSaving] = useState(false)
+  const [isDeleting, setIsDeleting] = useState(false)
+  const [isDeleteConfirmationOpen, setIsDeleteConfirmationOpen] = useState(false)
   const { comments, isMutatingComment, errorMessage: commentErrorMessage, addComment, editComment, removeComment } = useTaskComments(task, onRefreshTasks)
   const displayError = errorMessage ?? commentErrorMessage
   const assigneeOptions = space.isPublic ? regularUsers : [currentUser]
@@ -57,6 +61,19 @@ export function TaskModal({ mode, task, space, currentUser, regularUsers, errorM
     }
   }
 
+  async function handleDelete() {
+    setIsDeleting(true)
+
+    try {
+      await onDelete()
+      setIsDeleteConfirmationOpen(false)
+    } catch {
+      // The board surfaces the recoverable error through the errorMessage prop.
+    } finally {
+      setIsDeleting(false)
+    }
+  }
+
   return (
     <ModalShell
       labelledBy={titleId}
@@ -70,11 +87,21 @@ export function TaskModal({ mode, task, space, currentUser, regularUsers, errorM
               {mode === 'create' ? 'New task' : task?.title ?? 'Task'}
             </h2>
           </div>
-          <div className="flex gap-2">
-            <button className="rounded-xl border border-stride-border bg-white px-4 py-2 text-sm font-semibold text-stride-ink" type="button" onClick={onDismiss}>
+          <div className="flex flex-wrap gap-2">
+            {mode === 'edit' ? (
+              <button
+                className="rounded-xl border border-stride-border bg-white px-4 py-2 text-sm font-semibold text-stride-danger disabled:opacity-60"
+                disabled={isDeleting || isSaving}
+                type="button"
+                onClick={() => setIsDeleteConfirmationOpen(true)}
+              >
+                {isDeleting ? 'Deleting...' : 'Delete'}
+              </button>
+            ) : null}
+            <button className="rounded-xl border border-stride-border bg-white px-4 py-2 text-sm font-semibold text-stride-ink disabled:opacity-60" disabled={isDeleting} type="button" onClick={onDismiss}>
               Cancel
             </button>
-            <button className="rounded-xl bg-stride-accent px-4 py-2 text-sm font-semibold text-white disabled:opacity-60" disabled={isSaving} type="submit">
+            <button className="rounded-xl bg-stride-accent px-4 py-2 text-sm font-semibold text-white disabled:opacity-60" disabled={isSaving || isDeleting} type="submit">
               {isSaving ? 'Saving...' : mode === 'create' ? 'Create task' : 'Save changes'}
             </button>
           </div>
@@ -163,6 +190,16 @@ export function TaskModal({ mode, task, space, currentUser, regularUsers, errorM
             ) : null}
           </section>
           <CommentsSection comments={comments} currentUserId={currentUser.id} disabled={mode === 'create'} isMutatingComment={isMutatingComment} onAddComment={addComment} onEditComment={editComment} onDeleteComment={removeComment} />
+          {isDeleteConfirmationOpen ? (
+            <ConfirmationDialog
+              confirmLabel="Delete task"
+              isConfirming={isDeleting}
+              message={`This will permanently delete “${task?.title ?? ''}” along with its subtasks and comments. This action cannot be undone.`}
+              title="Delete this task?"
+              onCancel={() => setIsDeleteConfirmationOpen(false)}
+              onConfirm={() => void handleDelete()}
+            />
+          ) : null}
     </ModalShell>
   )
 }

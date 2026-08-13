@@ -6,7 +6,6 @@ import { Column } from './Column'
 interface BoardProps {
   tasks: Task[]
   onStatusChange: (taskId: number, status: TaskStatus) => Promise<void>
-  onDeleteTask: (taskId: number) => Promise<void>
   onSelectTask: (task: Task) => void
   onSelectSubtask: (subtask: Subtask) => void
 }
@@ -22,7 +21,6 @@ const columns: Array<{ status: TaskStatus; title: string }> = [
 export function Board({
   tasks,
   onStatusChange,
-  onDeleteTask,
   onSelectTask,
   onSelectSubtask,
 }: BoardProps) {
@@ -49,7 +47,6 @@ export function Board({
             status={column.status}
             title={column.title}
             tasks={tasks.filter((task) => task.status === column.status)}
-            onDeleteTask={onDeleteTask}
             onSelectTask={onSelectTask}
             onSelectSubtask={onSelectSubtask}
           />

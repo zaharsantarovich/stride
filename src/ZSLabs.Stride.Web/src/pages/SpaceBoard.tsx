@@ -88,6 +88,15 @@ export function SpaceBoardPage() {
     setModalState({ kind: 'task-edit', task: createdTask })
   }
 
+  async function handleModalDelete() {
+    if (modalState?.kind !== 'task-edit') {
+      return
+    }
+
+    await removeTask(modalState.task.id)
+    setModalState(null)
+  }
+
   async function handleSignOut() {
     await logout()
     navigate('/sign-in', { replace: true })
@@ -155,7 +164,6 @@ export function SpaceBoardPage() {
           <Board
             tasks={tasks}
             onStatusChange={moveTask}
-            onDeleteTask={removeTask}
             onSelectTask={(task) => setModalState({ kind: 'task-edit', task })}
             onSelectSubtask={(subtask) => setModalState({ kind: 'subtask-edit', subtaskId: subtask.id, parentTaskId: subtask.taskId, launchSurface: 'board' })}
           />
@@ -170,6 +178,7 @@ export function SpaceBoardPage() {
             errorMessage={errorMessage}
             onDismiss={() => setModalState(null)}
             onSave={handleModalSave}
+            onDelete={handleModalDelete}
             onSelectSubtask={(subtask) => setModalState({ kind: 'subtask-edit', subtaskId: subtask.id, parentTaskId: subtask.taskId, launchSurface: 'task' })}
             onAddSubtask={() => {
               if (modalState.kind === 'task-edit') {

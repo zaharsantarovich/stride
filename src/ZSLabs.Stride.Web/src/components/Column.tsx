@@ -6,7 +6,6 @@ interface ColumnProps {
   status: TaskStatus
   title: string
   tasks: Task[]
-  onDeleteTask: (taskId: number) => Promise<void>
   onSelectTask: (task: Task) => void
   onSelectSubtask: (subtask: Subtask) => void
 }
@@ -15,7 +14,6 @@ export function Column({
   status,
   title,
   tasks,
-  onDeleteTask,
   onSelectTask,
   onSelectSubtask,
 }: ColumnProps) {
@@ -40,7 +38,6 @@ export function Column({
           <TaskCard
             key={task.id}
             task={task}
-            onDelete={onDeleteTask}
             onSelect={onSelectTask}
             onSelectSubtask={onSelectSubtask}
           />
