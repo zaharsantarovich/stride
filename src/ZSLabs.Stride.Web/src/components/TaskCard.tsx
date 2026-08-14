@@ -1,6 +1,6 @@
 import { useDraggable } from '@dnd-kit/core'
 import { CSS } from '@dnd-kit/utilities'
-import type { KeyboardEvent, MouseEvent, PointerEvent } from 'react'
+import type { KeyboardEvent, MouseEvent, TouchEvent } from 'react'
 import type { Subtask, Task } from '../api/contracts'
 
 interface TaskCardProps {
@@ -25,11 +25,7 @@ export function TaskCard({ task, onSelect, onSelectSubtask }: TaskCardProps) {
     }
   }
 
-  function stopCardSelection(event: MouseEvent<HTMLButtonElement>) {
-    event.stopPropagation()
-  }
-
-  function stopCardPointer(event: PointerEvent<HTMLAnchorElement>) {
+  function stopCardDrag(event: MouseEvent<HTMLAnchorElement> | TouchEvent<HTMLAnchorElement>) {
     event.stopPropagation()
   }
 
@@ -41,28 +37,17 @@ export function TaskCard({ task, onSelect, onSelectSubtask }: TaskCardProps) {
     <article
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform), opacity: isDragging ? 0.65 : 1 }}
-      className="cursor-pointer rounded-[1.25rem] border border-stride-border bg-white p-4 shadow-sm transition hover:border-stride-accent/60 hover:shadow-board focus:outline-none focus:ring-2 focus:ring-stride-accent"
+      className="cursor-grab select-none rounded-[1.25rem] border border-stride-border bg-white p-4 shadow-sm transition hover:border-stride-accent/60 hover:shadow-board focus:outline-none focus:ring-2 focus:ring-stride-accent active:cursor-grabbing"
+      {...listeners}
+      {...attributes}
       role="button"
       tabIndex={0}
       onClick={() => onSelect(task)}
       onKeyDown={handleKeyDown}
     >
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stride-accent">{task.priority}</p>
-          <h3 className="mt-2 break-words font-display text-xl text-stride-ink">{task.title}</h3>
-        </div>
-        <div className="flex shrink-0 items-center gap-2">
-          <button
-            className="rounded-lg border border-stride-border px-2 py-1 text-xs font-semibold text-stride-ink"
-            type="button"
-            onClick={stopCardSelection}
-            {...listeners}
-            {...attributes}
-          >
-            Drag
-          </button>
-        </div>
+      <div className="min-w-0">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stride-accent">{task.priority}</p>
+        <h3 className="mt-2 break-words font-display text-xl text-stride-ink">{task.title}</h3>
       </div>
       <div className="mt-4 grid gap-2 text-xs text-stride-muted">
         <p>Assigned: {task.assigneeUsername ?? 'Unassigned'}</p>
@@ -77,7 +62,8 @@ export function TaskCard({ task, onSelect, onSelectSubtask }: TaskCardProps) {
                 href={`/spaces/${task.spaceId}?subtask=${subtask.id}`}
                 onClick={(event) => { event.preventDefault(); event.stopPropagation(); onSelectSubtask(subtask) }}
                 onKeyDown={(event) => event.stopPropagation()}
-                onPointerDown={stopCardPointer}
+                onMouseDown={stopCardDrag}
+                onTouchStart={stopCardDrag}
               >
                 {subtask.title}
               </a>

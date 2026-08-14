@@ -1,4 +1,4 @@
-import { DndContext, PointerSensor, closestCorners, useSensor, useSensors } from '@dnd-kit/core'
+import { DndContext, MouseSensor, TouchSensor, closestCorners, useSensor, useSensors } from '@dnd-kit/core'
 import type { DragEndEvent } from '@dnd-kit/core'
 import type { Subtask, Task, TaskStatus } from '../api/contracts'
 import { Column } from './Column'
@@ -24,7 +24,11 @@ export function Board({
   onSelectTask,
   onSelectSubtask,
 }: BoardProps) {
-  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 8 } }))
+  // Touch drag needs a long-press so vertical swipes keep scrolling the board.
+  const sensors = useSensors(
+    useSensor(MouseSensor, { activationConstraint: { distance: 8 } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: 250, tolerance: 5 } }),
+  )
 
   async function handleDragEnd(event: DragEndEvent) {
     const taskId = event.active.data.current?.taskId as number | undefined
