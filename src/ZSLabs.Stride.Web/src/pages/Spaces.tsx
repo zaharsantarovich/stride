@@ -61,37 +61,7 @@ export function SpacesPage() {
         {errorMessage !== null ? (
           <p className="mt-6 rounded-xl border border-stride-danger/30 bg-white px-4 py-3 text-sm text-stride-danger">{errorMessage}</p>
         ) : null}
-        <div className="mt-8 grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-          <form className="rounded-[1.5rem] border border-stride-border bg-stride-panel p-6" onSubmit={handleCreate}>
-            <h2 className="font-display text-2xl text-stride-ink">Create space</h2>
-            <div className="mt-5 space-y-4">
-              <input
-                className="w-full rounded-xl border border-stride-border bg-white px-4 py-3"
-                placeholder="Unique key"
-                required
-                value={createForm.key}
-                onChange={(event) => setCreateForm((current) => ({ ...current, key: event.target.value }))}
-              />
-              <input
-                className="w-full rounded-xl border border-stride-border bg-white px-4 py-3"
-                placeholder="Display name"
-                required
-                value={createForm.name}
-                onChange={(event) => setCreateForm((current) => ({ ...current, name: event.target.value }))}
-              />
-              <label className="flex items-center gap-3 text-sm font-medium text-stride-ink">
-                <input
-                  checked={createForm.isPublic}
-                  onChange={(event) => setCreateForm((current) => ({ ...current, isPublic: event.target.checked }))}
-                  type="checkbox"
-                />
-                Public space
-              </label>
-            </div>
-            <button className="mt-5 rounded-xl bg-stride-accent px-4 py-3 text-sm font-semibold text-white" type="submit">
-              Create space
-            </button>
-          </form>
+        <div className="mt-8 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="rounded-[1.5rem] border border-stride-border bg-white/80 p-6">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-2xl text-stride-ink">Visible spaces</h2>
@@ -176,6 +146,36 @@ export function SpacesPage() {
               {!isLoading && spaces.length === 0 ? <p className="text-sm text-stride-muted">No spaces yet.</p> : null}
             </div>
           </div>
+          <form className="rounded-[1.5rem] border border-stride-border bg-stride-panel p-6" onSubmit={handleCreate}>
+            <h2 className="font-display text-2xl text-stride-ink">Create space</h2>
+            <div className="mt-5 space-y-4">
+              <input
+                className="w-full rounded-xl border border-stride-border bg-white px-4 py-3"
+                placeholder="Unique key"
+                required
+                value={createForm.key}
+                onChange={(event) => setCreateForm((current) => ({ ...current, key: event.target.value }))}
+              />
+              <input
+                className="w-full rounded-xl border border-stride-border bg-white px-4 py-3"
+                placeholder="Display name"
+                required
+                value={createForm.name}
+                onChange={(event) => setCreateForm((current) => ({ ...current, name: event.target.value }))}
+              />
+              <label className="flex items-center gap-3 text-sm font-medium text-stride-ink">
+                <input
+                  checked={createForm.isPublic}
+                  onChange={(event) => setCreateForm((current) => ({ ...current, isPublic: event.target.checked }))}
+                  type="checkbox"
+                />
+                Public space
+              </label>
+            </div>
+            <button className="mt-5 rounded-xl bg-stride-accent px-4 py-3 text-sm font-semibold text-white" type="submit">
+              Create space
+            </button>
+          </form>
         </div>
       </section>
     </main>
