@@ -18,7 +18,15 @@
         "npm run build": true,
         "npm run dev": true,
         "dotnet ef": true,
-        "npm --prefix src/ZSLabs.Stride.Web": true
+        "npm --prefix src/ZSLabs.Stride.Web": true,
+        "/^Push-Location \"src/ZSLabs\\.Stride\\.Web\"; npm run build; Pop-Location$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^Push-Location \"src/ZSLabs\\.Stride\\.Web\"; npm run lint; Pop-Location$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
     }
 }
 

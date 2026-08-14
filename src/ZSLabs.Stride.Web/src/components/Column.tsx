@@ -42,7 +42,6 @@ export function Column({
             onSelectSubtask={onSelectSubtask}
           />
         ))}
-        {tasks.length === 0 ? <p className="rounded-2xl border border-dashed border-stride-border px-4 py-8 text-sm text-stride-muted">Drop a task here or create one from the board header.</p> : null}
       </div>
     </section>
   )
