@@ -1,6 +1,8 @@
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import type { Space } from '../api/contracts'
+import { ConfirmationDialog } from '../components/ConfirmationDialog'
 import { useSpaces } from '../hooks/useSpaces'
 import { useAuth } from '../hooks/useAuth'
 
@@ -11,6 +13,8 @@ export function SpacesPage() {
   const [editingSpaceId, setEditingSpaceId] = useState<number | null>(null)
   const [createForm, setCreateForm] = useState({ key: '', name: '', isPublic: false })
   const [editForm, setEditForm] = useState({ name: '', isPublic: false })
+  const [pendingDeleteSpace, setPendingDeleteSpace] = useState<Space | null>(null)
+  const [isDeletingSpace, setIsDeletingSpace] = useState(false)
 
   async function handleSignOut() {
     await logout()
@@ -40,6 +44,27 @@ export function SpacesPage() {
   function beginEdit(spaceId: number, name: string, isPublic: boolean) {
     setEditingSpaceId(spaceId)
     setEditForm({ name, isPublic })
+  }
+
+  async function handleConfirmDeleteSpace() {
+    if (pendingDeleteSpace === null) {
+      return
+    }
+
+    setIsDeletingSpace(true)
+
+    try {
+      await removeSpace(pendingDeleteSpace.id)
+
+      if (editingSpaceId === pendingDeleteSpace.id) {
+        setEditingSpaceId(null)
+      }
+    } catch {
+      // useSpaces already surfaces the failure through errorMessage.
+    } finally {
+      setIsDeletingSpace(false)
+      setPendingDeleteSpace(null)
+    }
   }
 
   return (
@@ -99,7 +124,7 @@ export function SpacesPage() {
                         </button>
                         <button
                           className="rounded-xl border border-stride-danger/30 px-3 py-2 text-sm font-semibold text-stride-danger"
-                          onClick={() => void removeSpace(space.id)}
+                          onClick={() => setPendingDeleteSpace(space)}
                           type="button"
                         >
                           Delete
@@ -178,6 +203,17 @@ export function SpacesPage() {
           </form>
         </div>
       </section>
+      {pendingDeleteSpace !== null ? (
+        <ConfirmationDialog
+          confirmLabel="Delete space"
+          confirmationPhrase="delete"
+          isConfirming={isDeletingSpace}
+          message={`This will permanently delete "${pendingDeleteSpace.name}" along with all of its tasks, subtasks, and comments. This action cannot be undone.`}
+          title="Delete this space?"
+          onCancel={() => setPendingDeleteSpace(null)}
+          onConfirm={() => void handleConfirmDeleteSpace()}
+        />
+      ) : null}
     </main>
   )
 }

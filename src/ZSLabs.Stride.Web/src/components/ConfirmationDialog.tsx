@@ -1,19 +1,23 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 interface ConfirmationDialogProps {
   title: string
   message: string
   confirmLabel: string
+  confirmationPhrase?: string
   isConfirming?: boolean
   onCancel: () => void
   onConfirm: () => void
 }
 
-export function ConfirmationDialog({ title, message, confirmLabel, isConfirming = false, onCancel, onConfirm }: ConfirmationDialogProps) {
+export function ConfirmationDialog({ title, message, confirmLabel, confirmationPhrase, isConfirming = false, onCancel, onConfirm }: ConfirmationDialogProps) {
   const titleId = useId()
   const descriptionId = useId()
+  const phraseHintId = useId()
   const cancelButtonRef = useRef<HTMLButtonElement>(null)
+  const [typedPhrase, setTypedPhrase] = useState('')
+  const isPhraseSatisfied = confirmationPhrase === undefined || typedPhrase === confirmationPhrase
 
   useEffect(() => {
     cancelButtonRef.current?.focus()
@@ -45,6 +49,31 @@ export function ConfirmationDialog({ title, message, confirmLabel, isConfirming 
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-stride-danger">Confirm deletion</p>
         <h2 id={titleId} className="mt-2 font-display text-2xl text-stride-ink">{title}</h2>
         <p id={descriptionId} className="mt-3 text-sm leading-6 text-stride-muted">{message}</p>
+        {confirmationPhrase !== undefined ? (
+          <label className="mt-5 grid gap-2 text-sm font-semibold text-stride-ink">
+            <span id={phraseHintId}>
+              Type <span className="font-mono text-stride-danger">{confirmationPhrase}</span> to confirm
+            </span>
+            <input
+              aria-describedby={phraseHintId}
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="none"
+              className="w-full rounded-xl border border-stride-border bg-white px-4 py-3 font-normal focus:outline-none focus:ring-2 focus:ring-stride-danger disabled:opacity-60"
+              disabled={isConfirming}
+              spellCheck={false}
+              type="text"
+              value={typedPhrase}
+              onChange={(event) => setTypedPhrase(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' && isPhraseSatisfied && !isConfirming) {
+                  event.preventDefault()
+                  onConfirm()
+                }
+              }}
+            />
+          </label>
+        ) : null}
         <div className="mt-6 flex justify-end gap-2">
           <button
             ref={cancelButtonRef}
@@ -57,7 +86,7 @@ export function ConfirmationDialog({ title, message, confirmLabel, isConfirming 
           </button>
           <button
             className="min-h-11 rounded-xl bg-stride-danger px-4 py-2 text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-stride-danger disabled:opacity-60"
-            disabled={isConfirming}
+            disabled={isConfirming || !isPhraseSatisfied}
             type="button"
             onClick={onConfirm}
           >
