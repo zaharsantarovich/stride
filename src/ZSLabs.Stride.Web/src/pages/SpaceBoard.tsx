@@ -133,9 +133,6 @@ export function SpaceBoardPage() {
             </button>
             <p className="mt-4 text-sm font-semibold uppercase tracking-[0.25em] text-stride-accent">Space board</p>
             <h1 className="mt-3 font-display text-4xl text-stride-ink">{space?.name ?? 'Loading space...'}</h1>
-            <p className="mt-3 max-w-3xl text-base leading-7 text-stride-muted">
-              Five always-visible columns keep priorities readable, drag-and-drop updates status, and each task carries its own subtask and comment thread.
-            </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <button className="rounded-xl border border-stride-border bg-white px-4 py-2 text-sm font-semibold text-stride-ink" onClick={() => void refreshTasks()} type="button">
