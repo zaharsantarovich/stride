@@ -109,37 +109,7 @@ export function AdminUsersPage() {
         {errorMessage !== null ? (
           <p className="mt-6 rounded-xl border border-stride-danger/30 bg-white px-4 py-3 text-sm text-stride-danger">{errorMessage}</p>
         ) : null}
-        <div className="mt-8 grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-          <form className="rounded-[1.5rem] border border-stride-border bg-stride-panel p-6" onSubmit={handleCreate}>
-            <h2 className="font-display text-2xl text-stride-ink">Create user</h2>
-            <div className="mt-5 space-y-4">
-              <input
-                className="w-full rounded-xl border border-stride-border bg-white px-4 py-3"
-                placeholder="Username"
-                required
-                value={createForm.username}
-                onChange={(event) => setCreateForm((current) => ({ ...current, username: event.target.value }))}
-              />
-              <input
-                className="w-full rounded-xl border border-stride-border bg-white px-4 py-3"
-                placeholder="Password"
-                required
-                type="password"
-                value={createForm.password}
-                onChange={(event) => setCreateForm((current) => ({ ...current, password: event.target.value }))}
-              />
-              <input
-                className="w-full rounded-xl border border-stride-border bg-white px-4 py-3"
-                placeholder="Email (optional)"
-                type="email"
-                value={createForm.email}
-                onChange={(event) => setCreateForm((current) => ({ ...current, email: event.target.value }))}
-              />
-            </div>
-            <button className="mt-5 rounded-xl bg-stride-accent px-4 py-3 text-sm font-semibold text-white" type="submit">
-              Create regular user
-            </button>
-          </form>
+        <div className="mt-8 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="rounded-[1.5rem] border border-stride-border bg-white/80 p-6">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-2xl text-stride-ink">Existing users</h2>
@@ -204,6 +174,36 @@ export function AdminUsersPage() {
               {!isLoading && users.length === 0 ? <p className="text-sm text-stride-muted">No regular users yet.</p> : null}
             </div>
           </div>
+          <form className="rounded-[1.5rem] border border-stride-border bg-stride-panel p-6" onSubmit={handleCreate}>
+            <h2 className="font-display text-2xl text-stride-ink">Create user</h2>
+            <div className="mt-5 space-y-4">
+              <input
+                className="w-full rounded-xl border border-stride-border bg-white px-4 py-3"
+                placeholder="Username"
+                required
+                value={createForm.username}
+                onChange={(event) => setCreateForm((current) => ({ ...current, username: event.target.value }))}
+              />
+              <input
+                className="w-full rounded-xl border border-stride-border bg-white px-4 py-3"
+                placeholder="Password"
+                required
+                type="password"
+                value={createForm.password}
+                onChange={(event) => setCreateForm((current) => ({ ...current, password: event.target.value }))}
+              />
+              <input
+                className="w-full rounded-xl border border-stride-border bg-white px-4 py-3"
+                placeholder="Email (optional)"
+                type="email"
+                value={createForm.email}
+                onChange={(event) => setCreateForm((current) => ({ ...current, email: event.target.value }))}
+              />
+            </div>
+            <button className="mt-5 rounded-xl bg-stride-accent px-4 py-3 text-sm font-semibold text-white" type="submit">
+              Create regular user
+            </button>
+          </form>
         </div>
       </section>
     </main>
