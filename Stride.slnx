@@ -1,0 +1,19 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/ZSLabs.Stride.Api/ZSLabs.Stride.Api.csproj" />
+    <Project Path="src/ZSLabs.Stride.App/ZSLabs.Stride.App.csproj" />
+    <Project Path="src/ZSLabs.Stride.Domain/ZSLabs.Stride.Domain.csproj" />
+    <Project Path="src/ZSLabs.Stride.Persistence/ZSLabs.Stride.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ZSLabs.Stride.Api.Tests/ZSLabs.Stride.Api.Tests.csproj" />
+    <Project Path="tests/ZSLabs.Stride.App.Tests/ZSLabs.Stride.App.Tests.csproj" />
+    <Project Path="tests/ZSLabs.Stride.Domain.Tests/ZSLabs.Stride.Domain.Tests.csproj" />
+    <Project Path="tests/ZSLabs.Stride.Persistence.Tests/ZSLabs.Stride.Persistence.Tests.csproj" />
+  </Folder>
+</Solution>
