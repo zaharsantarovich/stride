@@ -174,13 +174,14 @@ export function AdminUsersPage() {
               {!isLoading && users.length === 0 ? <p className="text-sm text-stride-muted">No regular users yet.</p> : null}
             </div>
           </div>
-          <form className="rounded-[1.5rem] border border-stride-border bg-stride-panel p-6" onSubmit={handleCreate}>
+          <form className="rounded-[1.5rem] border border-stride-border bg-stride-panel p-6" onSubmit={handleCreate} autoComplete="off">
             <h2 className="font-display text-2xl text-stride-ink">Create user</h2>
             <div className="mt-5 space-y-4">
               <input
                 className="w-full rounded-xl border border-stride-border bg-white px-4 py-3"
                 placeholder="Username"
                 required
+                autoComplete="off"
                 value={createForm.username}
                 onChange={(event) => setCreateForm((current) => ({ ...current, username: event.target.value }))}
               />
@@ -189,6 +190,7 @@ export function AdminUsersPage() {
                 placeholder="Password"
                 required
                 type="password"
+                autoComplete="new-password"
                 value={createForm.password}
                 onChange={(event) => setCreateForm((current) => ({ ...current, password: event.target.value }))}
               />

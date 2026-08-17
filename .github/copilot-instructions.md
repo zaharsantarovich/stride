@@ -1,7 +1,5 @@
 <!-- SPECKIT START -->
-For additional context about technologies to be used, project structure,
-shell commands, and other important information, read the current plan
-at specs/004-task-comments-ui/plan.md
+
 <!-- SPECKIT END -->
 
 # Project structure
@@ -26,7 +24,7 @@ For each added NuGet package and frontend dependency check the latest stable ver
 
 When change is complete, ensure that there is no unused code, using statements, NuGet packages, resources, or files.  
 If C# or csproj files were added or updated as a part of the change, run all unit tests.  
-Try to validate each frontend change in a built-in browser.  
+Validate each frontend change in a built-in browser.  
 Local database always contain 2 seeded users:  
 1. Admin user with Username: "admin" and Password: "ChangeMe123!"
 1. Regular user with Username: "a" and Password: "a"
