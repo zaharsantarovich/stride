@@ -24,7 +24,10 @@ For each added NuGet package and frontend dependency check the latest stable ver
 
 When change is complete, ensure that there is no unused code, using statements, NuGet packages, resources, or files.  
 If C# or csproj files were added or updated as a part of the change, run all unit tests.  
-Validate each frontend change in a built-in browser.  
+For each frontend change, open a browser and validate the change.  
+The browser is available to you via tools.  
+If you don’t see the browser tools initially, use the tool_search tool to find them.  
+If you want to start the REST API project, use HTTPS profile with url https://localhost:7080.  
 Local database always contain 2 seeded users:  
 1. Admin user with Username: "admin" and Password: "ChangeMe123!"
 1. Regular user with Username: "a" and Password: "a"

@@ -103,9 +103,6 @@ export function AdminUsersPage() {
             Sign out {currentUser?.username ? `(${currentUser.username})` : ''}
           </button>
         </div>
-        <p className="mt-4 max-w-2xl text-base leading-7 text-stride-muted">
-          Only the seeded admin can reach this area. Create family members here, update their details, and keep duplicate usernames out of the system.
-        </p>
         {errorMessage !== null ? (
           <p className="mt-6 rounded-xl border border-stride-danger/30 bg-white px-4 py-3 text-sm text-stride-danger">{errorMessage}</p>
         ) : null}
