@@ -4,7 +4,9 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+      time: "05:00"
   - package-ecosystem: "npm"
     directory: "/src/ZSLabs.Stride.Web/"
     schedule:
       interval: "daily"
+      time: "05:00"
