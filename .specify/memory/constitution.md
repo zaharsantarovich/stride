@@ -1,13 +1,16 @@
 <!--
 SYNC IMPACT REPORT
 ==================
-Version change: 3.0.0 -> 3.1.0
-Bump rationale: Added a new mandatory quality target in Principle II (>= 80% aggregate
-unit-test line coverage) and clarified that coverage is not a CI merge gate (MINOR).
+Version change: 3.1.0 -> 4.0.0
+Bump rationale: System of record redefined from SQLite to PostgreSQL (MAJOR).
 
 Modified principles:
-- II. Test Discipline (NON-NEGOTIABLE) — added >= 80% aggregate unit-test line coverage
-  requirement and explicit no-CI-coverage-gate rule
+- V. Lightweight, Reliable Persistence -> V. Reliable Relational Persistence — PostgreSQL
+  replaces SQLite; added rule limiting committed password-bearing connection strings to
+  local development only
+
+Modified sections:
+- Technology Stack & Constraints — Database entry updated to PostgreSQL
 
 Added sections: none
 
@@ -15,10 +18,8 @@ Removed sections: none
 
 Templates requiring updates:
 - OK .specify/templates/plan-template.md (Constitution Check gate is generic; aligned)
-- OK .specify/templates/spec-template.md (testing remains mandatory at the story/scenario
-  level)
-- OK .specify/templates/tasks-template.md (updated: tests no longer optional; added coverage
-  target guidance without CI gate requirement)
+- OK .specify/templates/spec-template.md (no database-specific content)
+- OK .specify/templates/tasks-template.md (no database-specific content)
 
 Follow-up TODOs: none
 -->
@@ -72,16 +73,18 @@ NOT be used without a documented, working alternative.
 **Rationale**: Restricting support to current browsers keeps the bundle lean, removes
 maintenance overhead from legacy shims, and lets the team rely on the modern platform.
 
-### V. Lightweight, Reliable Persistence
+### V. Reliable Relational Persistence
 
-SQLite MUST be the system of record, and it MUST be accessed through Entity Framework Core
+PostgreSQL MUST be the system of record, and it MUST be accessed through Entity Framework Core
 (EF Core) as the single data-access layer — ad-hoc queries scattered across the codebase are
 prohibited. All schema changes MUST be applied through EF Core migrations, which MUST be
 versioned and repeatable. Queries MUST rely on EF Core's parameterization; where raw SQL is
-unavoidable it MUST be parameterized — string-concatenated SQL is prohibited.
+unavoidable it MUST be parameterized — string-concatenated SQL is prohibited. Connection
+strings containing passwords MUST NOT be committed to source control, except those used
+solely for local development.
 
-**Rationale**: A single embedded database keeps deployment simple, while routing all access
-through EF Core provides a typed, disciplined data-access layer whose migrations and
+**Rationale**: PostgreSQL provides a robust, production-grade relational store, while routing
+all access through EF Core provides a typed, disciplined data-access layer whose migrations and
 automatic parameterization protect data integrity and guard against SQL injection.
 
 ### VI. Light-Theme User Interface
@@ -102,7 +105,7 @@ The following stack is mandatory unless this constitution is amended:
 
 - **Frontend**: React + TypeScript (TypeScript `strict` mode).
 - **Backend**: .NET 10 (nullable reference types enabled).
-- **Database**: SQLite, accessed via Entity Framework Core (EF Core) with EF Core migrations.
+- **Database**: PostgreSQL, accessed via Entity Framework Core (EF Core) with EF Core migrations.
 - **UI theme**: light theme across the entire application, driven by shared design tokens.
 - **Browser support**: latest stable Chrome, Edge, Firefox, and Safari only.
 - **Devices**: responsive UI supporting desktop and mobile form factors.
@@ -135,4 +138,4 @@ Compliance is verified at review time: pull requests MUST demonstrate adherence 
 principles, and any deviation MUST be explicitly justified and approved. Unjustified
 complexity or violations MUST be rejected.
 
-**Version**: 3.1.0 | **Ratified**: 2026-06-30 | **Last Amended**: 2026-07-09
+**Version**: 4.0.0 | **Ratified**: 2026-06-30 | **Last Amended**: 2026-09-30
