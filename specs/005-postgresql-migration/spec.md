@@ -77,6 +77,7 @@ Users continue to use every existing capability — signing in, managing users (
 - What happens when a leftover SQLite database file (e.g., `stride.db`) exists in the project? It is ignored; its data is not imported.
 - How are date/time values handled given PostgreSQL's stricter date/time typing? All date/time values continue to be stored as UTC and returned as UTC without errors on save or read.
 - How are case-sensitive comparisons (e.g., username uniqueness, sign-in lookup) handled? Behavior remains the same as it is today for existing features.
+- How are lists sorted by text (e.g., users by username, spaces by name) when values differ only in letter case? PostgreSQL's default collation orders them linguistically instead of by byte value as SQLite did; this change in display order is accepted and is not considered a regression.
 
 ## Requirements *(mandatory)*
 
@@ -89,7 +90,7 @@ Users continue to use every existing capability — signing in, managing users (
 - **FR-005**: Schema creation and all future schema changes MUST be applied through versioned, repeatable schema migrations; the schema migration history MUST be re-baselined for PostgreSQL so a new database can be built from scratch.
 - **FR-006**: The system MUST NOT migrate or import any existing data from the SQLite database.
 - **FR-007**: The system MUST seed the admin user using the existing seeding process and existing admin configuration, without changes to seeding behavior (seed only if no admin exists).
-- **FR-008**: All existing user-facing features (authentication, user management, spaces, tasks, subtasks, comments) MUST behave identically after the migration.
+- **FR-008**: All existing user-facing features (authentication, user management, spaces, tasks, subtasks, comments) MUST behave identically after the migration, except for the accepted ordering of text-sorted lists described in Edge Cases.
 - **FR-009**: Date/time values MUST continue to be stored and returned as UTC.
 - **FR-010**: The database connection string MUST be supplied through application configuration. The local PostgreSQL connection string (including the `stride` role password) MUST be committed only in the Development-environment settings (`appsettings.Development.json`); the base settings (`appsettings.json`) MUST NOT contain a connection string.
 - **FR-011**: The system MUST fail fast with a clear error message at startup if the database cannot be reached or authentication fails.
@@ -111,7 +112,7 @@ Users continue to use every existing capability — signing in, managing users (
 - **SC-001**: Starting the application against a local PostgreSQL server with no `stride` database results in a fully created schema and a seeded admin user in 100% of attempts, with no manual database setup steps beyond the pre-existing `stride` role.
 - **SC-002**: The administrator can sign in with the configured admin credentials within 1 minute of first application startup on a fresh database.
 - **SC-003**: 100% of existing automated tests pass after the migration, and aggregate unit-test line coverage remains at or above 80%.
-- **SC-004**: 100% of existing user-facing flows (sign-in, user management, spaces, tasks, subtasks, comments) complete successfully in manual end-to-end verification with no behavioral differences from before.
+- **SC-004**: 100% of existing user-facing flows (sign-in, user management, spaces, tasks, subtasks, comments) complete successfully in manual end-to-end verification with no behavioral differences from before, other than the accepted text sort order described in Edge Cases.
 - **SC-005**: Zero references to SQLite remain in the application's runtime configuration and application-project dependencies (test projects excluded).
 - **SC-006**: Restarting the application against an already-initialized database produces no duplicate admin users and no schema errors.
 
