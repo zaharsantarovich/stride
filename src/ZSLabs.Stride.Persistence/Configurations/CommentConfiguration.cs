@@ -8,11 +8,11 @@ public sealed class CommentConfiguration : IEntityTypeConfiguration<Comment>
 {
     public void Configure(EntityTypeBuilder<Comment> builder)
     {
-        builder.ToTable("Comments", tableBuilder =>
+        builder.ToTable(tableBuilder =>
         {
             tableBuilder.HasCheckConstraint(
-                "CK_Comments_ExactlyOneOwner",
-                "([TaskId] IS NOT NULL AND [SubtaskId] IS NULL) OR ([TaskId] IS NULL AND [SubtaskId] IS NOT NULL)");
+            "ck_comments_exactly_one_owner",
+            "(task_id IS NOT NULL AND subtask_id IS NULL) OR (task_id IS NULL AND subtask_id IS NOT NULL)");
         });
 
         builder.HasKey(comment => comment.Id);

@@ -8,8 +8,6 @@ public sealed class SubtaskConfiguration : IEntityTypeConfiguration<Subtask>
 {
     public void Configure(EntityTypeBuilder<Subtask> builder)
     {
-        builder.ToTable("Subtasks");
-
         builder.HasKey(subtask => subtask.Id);
 
         builder.Property(subtask => subtask.Title)

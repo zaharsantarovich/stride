@@ -21,6 +21,11 @@ public class StrideDbContext : DbContext
 
     public DbSet<Comment> Comments => Set<Comment>();
 
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        optionsBuilder.UseSnakeCaseNamingConvention();
+    }
+
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {
         configurationBuilder.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>();
@@ -37,7 +42,9 @@ public class StrideDbContext : DbContext
     {
         public UtcDateTimeConverter()
             : base(
-                value => value,
+                value => value.Kind == DateTimeKind.Utc ? value
+                    : value.Kind == DateTimeKind.Unspecified ? DateTime.SpecifyKind(value, DateTimeKind.Utc)
+                    : value.ToUniversalTime(),
                 value => DateTime.SpecifyKind(value, DateTimeKind.Utc))
         {
         }
@@ -47,7 +54,9 @@ public class StrideDbContext : DbContext
     {
         public UtcNullableDateTimeConverter()
             : base(
-                value => value,
+                value => !value.HasValue || value.Value.Kind == DateTimeKind.Utc ? value
+                    : value.Value.Kind == DateTimeKind.Unspecified ? DateTime.SpecifyKind(value.Value, DateTimeKind.Utc)
+                    : value.Value.ToUniversalTime(),
                 value => value.HasValue ? DateTime.SpecifyKind(value.Value, DateTimeKind.Utc) : value)
         {
         }

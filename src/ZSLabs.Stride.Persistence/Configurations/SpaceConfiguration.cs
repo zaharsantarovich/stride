@@ -8,8 +8,6 @@ public sealed class SpaceConfiguration : IEntityTypeConfiguration<Space>
 {
     public void Configure(EntityTypeBuilder<Space> builder)
     {
-        builder.ToTable("Spaces");
-
         builder.HasKey(space => space.Id);
 
         builder.Property(space => space.Key)

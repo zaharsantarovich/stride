@@ -29,10 +29,12 @@ Expected: no output from either command.
 ## 2. Unit tests + coverage (SC-003, FR-012)
 
 ```powershell
-dotnet test Stride.slnx --settings coverage.runsettings --collect:"XPlat Code Coverage" --results-directory .coverage-results
+dotnet test Stride.slnx -p:IsTestingPlatformApplication=false -p:TestingPlatformDotnetTestSupport=false --settings coverage.runsettings --collect:"XPlat Code Coverage" --results-directory .coverage-results
 ```
 
 Expected: all tests pass without PostgreSQL being involved; aggregate line coverage ≥ 80%.
+
+The command-line MSBuild properties retain the projects' existing VSTest runner on .NET SDK 10 with Microsoft.Testing.Platform 2.4.0; they do not change project configuration.
 
 ## 3. Fresh database bootstrap (US1-AS1, US2-AS1, SC-001)
 
@@ -44,9 +46,9 @@ dotnet run --project src/ZSLabs.Stride.Api --launch-profile https
 Expected: API listens on `https://localhost:7080` with no errors. Then, in another terminal:
 
 ```powershell
-& $psql -h localhost -U stride -d stride -c "\dt"
-& $psql -h localhost -U stride -d stride -c "\d comments"
-& $psql -h localhost -U stride -d stride -c "SELECT id, username, role FROM users;"
+& $psql -P pager=off -h localhost -U stride -d stride -c "\dt"
+& $psql -P pager=off -h localhost -U stride -d stride -c "\d comments"
+& $psql -P pager=off -h localhost -U stride -d stride -c "SELECT id, username, role FROM users;"
 ```
 
 Expected:

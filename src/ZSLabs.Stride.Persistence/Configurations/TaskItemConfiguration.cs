@@ -8,8 +8,6 @@ public sealed class TaskItemConfiguration : IEntityTypeConfiguration<TaskItem>
 {
     public void Configure(EntityTypeBuilder<TaskItem> builder)
     {
-        builder.ToTable("Tasks");
-
         builder.HasKey(task => task.Id);
 
         builder.Property(task => task.Title)

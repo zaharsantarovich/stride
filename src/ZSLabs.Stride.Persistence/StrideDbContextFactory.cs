@@ -8,7 +8,7 @@ public sealed class StrideDbContextFactory : IDesignTimeDbContextFactory<StrideD
     public StrideDbContext CreateDbContext(string[] args)
     {
         var optionsBuilder = new DbContextOptionsBuilder<StrideDbContext>();
-        optionsBuilder.UseSqlite("Data Source=stride.db");
+        optionsBuilder.UseNpgsql();
 
         return new StrideDbContext(optionsBuilder.Options);
     }
