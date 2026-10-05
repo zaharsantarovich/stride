@@ -5,7 +5,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
-    <EnableDefaultItems>true</EnableDefaultItems>
     <IsTestProject>true</IsTestProject>
     <UseVSTest>true</UseVSTest>
     <CollectCoverage>true</CollectCoverage>
