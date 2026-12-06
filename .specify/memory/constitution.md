@@ -1,25 +1,15 @@
 <!--
 SYNC IMPACT REPORT
 ==================
-Version change: 3.1.0 -> 4.0.0
-Bump rationale: System of record redefined from SQLite to PostgreSQL (MAJOR).
+Version change: 4.0.0 -> 5.0.0
+Bump rationale: The unit-test mandate and coverage target no longer apply to the frontend (MAJOR).
 
 Modified principles:
-- V. Lightweight, Reliable Persistence -> V. Reliable Relational Persistence — PostgreSQL
-  replaces SQLite; added rule limiting committed password-bearing connection strings to
-  local development only
-
-Modified sections:
-- Technology Stack & Constraints — Database entry updated to PostgreSQL
+- II. Test Discipline (NON-NEGOTIABLE): scoped unit testing and coverage to the backend.
 
 Added sections: none
 
 Removed sections: none
-
-Templates requiring updates:
-- OK .specify/templates/plan-template.md (Constitution Check gate is generic; aligned)
-- OK .specify/templates/spec-template.md (no database-specific content)
-- OK .specify/templates/tasks-template.md (no database-specific content)
 
 Follow-up TODOs: none
 -->
@@ -42,10 +32,10 @@ assumed.
 
 ### II. Test Discipline (NON-NEGOTIABLE)
 
-Every feature MUST ship with automated unit tests, written alongside implementation rather
-than deferred. Bug fixes MUST include a regression test that fails before the fix. Aggregate
-unit-test line coverage across the solution MUST be >= 80%. This coverage threshold is a
-required quality target, but it MUST NOT be enforced as a CI merge-blocking coverage gate.
+Backend features MUST ship with automated unit tests written alongside implementation.
+Frontend unit tests are not currently required. Bug fixes MUST include a regression test
+that fails before the fix. Aggregate unit-test line coverage across the backend MUST be
+at least 80%. This target MUST NOT be enforced as a CI merge-blocking coverage gate.
 Writing tests before code is permitted but not required.
 
 **Rationale**: Writing tests alongside code keeps quality current, and regression tests make
@@ -138,4 +128,4 @@ Compliance is verified at review time: pull requests MUST demonstrate adherence 
 principles, and any deviation MUST be explicitly justified and approved. Unjustified
 complexity or violations MUST be rejected.
 
-**Version**: 4.0.0 | **Ratified**: 2026-06-30 | **Last Amended**: 2026-09-30
+**Version**: 5.0.0 | **Ratified**: 2026-06-30 | **Last Amended**: 2026-12-06
