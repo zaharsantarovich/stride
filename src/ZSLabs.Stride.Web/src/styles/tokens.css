@@ -12,5 +12,9 @@
   --color-stride-accent: #1d8f6d;
   --color-stride-accent-strong: #13664e;
   --color-stride-danger: #ba4f3b;
+  --color-stride-subtle: #a9b4ba;
+  --color-stride-priority-low: #8a979e;
+  --color-stride-priority-medium: #d4a72c;
+  --color-stride-priority-high: #dd7a2f;
   --shadow-board: 0 18px 60px rgba(29, 42, 49, 0.12);
 }
